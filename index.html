@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEMO — Атлетический клуб нового поколения</title>
+  <meta
+    name="description"
+    content="DEMO — тренажёрный зал и атлетическое пространство: 2 400 м² силового и функционального оборудования, групповые программы, термальная recovery-зона и персональный тренинг."
+  />
+  <meta name="theme-color" content="#090A0D" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Scroll progress indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Site Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="DEMO — на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect x="1.5" y="1.5" width="33" height="33" rx="7" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5" />
+            <path d="M9 10H18.5C24.299 10 28 13.5817 28 18C28 22.4183 24.299 26 18.5 26H9V10Z" stroke="#F4F5F7" stroke-width="2.6" />
+            <path d="M13.5 14.5H18C21.2 14.5 23.2 16 23.2 18C23.2 20 21.2 21.5 18 21.5H13.5V14.5Z" fill="#D4FF2A" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">DEMO</span>
+          <span class="brand-sub">ATHLETIC CLUB</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#hero" class="nav-link is-active" data-section="hero">Главная</a>
+        <a href="#catalog" class="nav-link" data-section="catalog">Товары и услуги</a>
+        <a href="#gallery" class="nav-link" data-section="gallery">Фотографии</a>
+        <a href="#about" class="nav-link" data-section="about">О нас</a>
+        <a href="#news" class="nav-link" data-section="news">Новости и статьи</a>
+        <a href="#faq" class="nav-link" data-section="faq">ЧаВо</a>
+        <a href="#contacts" class="nav-link" data-section="contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="cart-trigger"
+          id="cartTrigger"
+          aria-label="Открыть корзину"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 7h12l-1 13H7L6 7Z" />
+            <path d="M9 7V5a3 3 0 0 1 6 0v2" />
+          </svg>
+          <span class="cart-trigger-label">Корзина</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-primary btn-sm header-cta"
+          data-booking-trigger
+          data-booking-title="Запись на гостевой визит"
+          data-booking-context="Пробная тренировка в DEMO"
+        >
+          Пробный визит
+        </button>
+
+        <button
+          type="button"
+          class="burger-btn"
+          id="burgerBtn"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-backdrop" data-close-mobile></div>
+    <aside class="mobile-drawer-panel" role="dialog" aria-label="Мобильное меню">
+      <div class="mobile-drawer-head">
+        <span class="brand-name">DEMO</span>
+        <button type="button" class="icon-close" data-close-mobile aria-label="Закрыть меню">&times;</button>
+      </div>
+      <nav class="mobile-nav">
+        <a href="#hero" class="mobile-nav-link" data-close-mobile>Главная</a>
+        <a href="#catalog" class="mobile-nav-link" data-close-mobile>Товары и услуги</a>
+        <a href="#gallery" class="mobile-nav-link" data-close-mobile>Фотографии</a>
+        <a href="#about" class="mobile-nav-link" data-close-mobile>О нас</a>
+        <a href="#news" class="mobile-nav-link" data-close-mobile>Новости и статьи</a>
+        <a href="#faq" class="mobile-nav-link" data-close-mobile>ЧаВо</a>
+        <a href="#contacts" class="mobile-nav-link" data-close-mobile>Контакты</a>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <div class="mobile-status-card">
+          <span class="status-dot"></span>
+          <span>Открыто ежедневно 06:00 — 23:59</span>
+        </div>
+        <button
+          type="button"
+          class="btn btn-primary btn-block"
+          data-close-mobile
+          data-booking-trigger
+          data-booking-title="Запись на гостевой визит"
+          data-booking-context="Пробная тренировка в DEMO"
+        >
+          Записаться на пробный визит
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <main>
+    <!-- 1. ГЛАВНАЯ -->
+    <section class="hero" id="hero">
+      <div class="hero-media">
+        <img
+          src="assets/images/hero-gym.jpg"
+          alt="Главный силовой зал тренажёрного клуба DEMO"
+          class="hero-img"
+        />
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-top-meta">
+          <span class="live-pill">
+            <span class="status-dot"></span>
+            <span>ОТКРЫТО · 06:00 — 23:59</span>
+          </span>
+          <span class="telemetry-pill" id="liveOccupancy">
+            ЗАГРУЗКА ЗАЛА: 38% · СВОБОДНО 9 ИЗ 12 СТОЕК
+          </span>
+        </div>
+
+        <h1 class="hero-title">
+          МЕСТО, ГДЕ <span class="text-accent">ХАРАКТЕР</span> СТАНОВИТСЯ ФОРМОЙ
+        </h1>
+
+        <p class="hero-lead">
+          DEMO — флагманский тренажёрный зал на 2 400 м²: олимпийские помосты Eleiko,
+          функциональный полигон, кардио-театр и термальная recovery-зона без лишней суеты.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#catalog" class="btn btn-primary btn-lg">
+            <span>Выбрать абонемент</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m13 6 6 6-6 6" />
+            </svg>
+          </a>
+          <button
+            type="button"
+            class="btn btn-outline btn-lg"
+            data-booking-trigger
+            data-booking-title="Гостевой визит в DEMO"
+            data-booking-context="Пробная тренировка + обзор клуба"
+          >
+            Пробная тренировка
+          </button>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="hero-metric">
+            <span class="metric-value">2 400 м²</span>
+            <span class="metric-label">4 специализированные тренировочные зоны</span>
+          </div>
+          <div class="hero-metric">
+            <span class="metric-value">84+</span>
+            <span class="metric-label">силовых станка, помостов и кардио-станций</span>
+          </div>
+          <div class="hero-metric">
+            <span class="metric-value">4.9 ★</span>
+            <span class="metric-label">средняя оценка резидентов за климат и сервис</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kinetic Ticker -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>STRENGTH</span>
+        <span class="marquee-dot">◆</span>
+        <span>HYROX &amp; CONDITIONING</span>
+        <span class="marquee-dot">◆</span>
+        <span>POWERLIFTING</span>
+        <span class="marquee-dot">◆</span>
+        <span>THERMAL RECOVERY</span>
+        <span class="marquee-dot">◆</span>
+        <span>MOBILITY LAB</span>
+        <span class="marquee-dot">◆</span>
+        <span>DEMO ATHLETIC CLUB</span>
+        <span class="marquee-dot">◆</span>
+        <span>STRENGTH</span>
+        <span class="marquee-dot">◆</span>
+        <span>HYROX &amp; CONDITIONING</span>
+        <span class="marquee-dot">◆</span>
+        <span>POWERLIFTING</span>
+        <span class="marquee-dot">◆</span>
+        <span>THERMAL RECOVERY</span>
+        <span class="marquee-dot">◆</span>
+        <span>MOBILITY LAB</span>
+        <span class="marquee-dot">◆</span>
+        <span>DEMO ATHLETIC CLUB</span>
+        <span class="marquee-dot">◆</span>
+      </div>
+    </div>
+
+    <!-- Interactive Tools Band (part of Главная): Schedule + Progress Calculator -->
+    <section class="section lab-section" aria-label="Расписание и калькулятор DEMO">
+      <div class="container">
+        <div class="lab-grid">
+          <!-- Weekly / Daily Schedule -->
+          <div class="lab-card reveal">
+            <div class="lab-card-header">
+              <div>
+                <span class="eyebrow">РАСПИСАНИЕ ГРУПП</span>
+                <h2 class="lab-title">Ближайшие тренировки</h2>
+              </div>
+              <div class="day-pills" id="scheduleDayPills" role="tablist" aria-label="Дни недели"></div>
+            </div>
+
+            <div class="category-pills schedule-filters" id="scheduleCategoryPills">
+              <button type="button" class="pill-btn is-active" data-schedule-cat="all">Все</button>
+              <button type="button" class="pill-btn" data-schedule-cat="Сила">Сила</button>
+              <button type="button" class="pill-btn" data-schedule-cat="Функционал">Функционал</button>
+              <button type="button" class="pill-btn" data-schedule-cat="Бокс">Бокс</button>
+              <button type="button" class="pill-btn" data-schedule-cat="Мобилити">Мобилити</button>
+            </div>
+
+            <div class="schedule-list" id="scheduleList"></div>
+          </div>
+
+          <!-- Interactive 1RM & Nutrition Calculator -->
+          <div class="lab-card reveal">
+            <div class="lab-card-header">
+              <div>
+                <span class="eyebrow">ЛАБОРАТОРИЯ DEMO</span>
+                <h2 class="lab-title">Калькулятор прогресса</h2>
+              </div>
+              <div class="segmented-tabs" role="tablist" aria-label="Режим калькулятора">
+                <button type="button" class="seg-btn is-active" data-calc-tab="rm">1RM и веса</button>
+                <button type="button" class="seg-btn" data-calc-tab="macros">КБЖУ и цель</button>
+              </div>
+            </div>
+
+            <!-- 1RM Panel -->
+            <div class="calc-panel is-active" id="calcPanelRm">
+              <p class="calc-hint">
+                Рассчитайте разовый максимум по формуле Эпли и получите рабочие веса для ваших циклов.
+              </p>
+              <form class="calc-form" id="rmForm">
+                <div class="form-row-2">
+                  <label class="field">
+                    <span class="field-label">Вес на штанге (кг)</span>
+                    <input type="number" id="rmWeight" min="10" max="450" step="2.5" value="100" required />
+                  </label>
+                  <label class="field">
+                    <span class="field-label">Повторения до отказа</span>
+                    <input type="number" id="rmReps" min="1" max="20" step="1" value="5" required />
+                  </label>
+                </div>
+              </form>
+              <div class="calc-result-box" id="rmOutput"></div>
+            </div>
+
+            <!-- Macros Panel -->
+            <div class="calc-panel" id="calcPanelMacros">
+              <p class="calc-hint">
+                Подберите суточную норму калорий и макронутриентов под тренировочную цель в DEMO.
+              </p>
+              <form class="calc-form" id="macrosForm">
+                <div class="form-row-3">
+                  <label class="field">
+                    <span class="field-label">Пол</span>
+                    <select id="macroGender">
+                      <option value="male">Мужской</option>
+                      <option value="female">Женский</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span class="field-label">Возраст</span>
+                    <input type="number" id="macroAge" min="16" max="80" value="26" />
+                  </label>
+                  <label class="field">
+                    <span class="field-label">Вес (кг)</span>
+                    <input type="number" id="macroWeight" min="40" max="180" value="78" />
+                  </label>
+                </div>
+                <div class="form-row-3">
+                  <label class="field">
+                    <span class="field-label">Рост (см)</span>
+                    <input type="number" id="macroHeight" min="140" max="220" value="180" />
+                  </label>
+                  <label class="field">
+                    <span class="field-label">Тренировки</span>
+                    <select id="macroActivity">
+                      <option value="1.375">2–3 раза/нед</option>
+                      <option value="1.55" selected>4–5 раз/нед</option>
+                      <option value="1.725">6+ раз/нед</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span class="field-label">Цель</span>
+                    <select id="macroGoal">
+                      <option value="cut">Рельеф (-15%)</option>
+                      <option value="recomp" selected>Рекомпозиция</option>
+                      <option value="bulk">Набор силы (+12%)</option>
+                    </select>
+                  </label>
+                </div>
+              </form>
+              <div class="calc-result-box" id="macrosOutput"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ТОВАРЫ И УСЛУГИ -->
+    <section class="section catalog-section" id="catalog">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">02 / КАТАЛОГ КЛУБА</span>
+            <h2 class="section-title">Товары и услуги</h2>
+            <p class="section-subtitle">
+              Гибкие абонементы, пакеты персонального тренинга, recovery-сессии, спортпит и лимитированная экипировка DEMO.
+              Используйте промокод <button type="button" class="inline-promo-copy" id="copyPromoBtn" title="Скопировать промокод DEMO10">DEMO10</button> в корзине для скидки 10%.
+            </p>
+          </div>
+
+          <div class="billing-toggle" id="billingToggle" aria-label="Срок абонемента">
+            <span class="billing-label">Срок карты:</span>
+            <div class="segmented-tabs">
+              <button type="button" class="seg-btn is-active" data-duration="1">1 мес</button>
+              <button type="button" class="seg-btn" data-duration="6">6 мес <small>-12%</small></button>
+              <button type="button" class="seg-btn" data-duration="12">12 мес <small>-22%</small></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="category-pills catalog-filters reveal" id="catalogFilters" role="tablist" aria-label="Категории товаров и услуг">
+          <button type="button" class="pill-btn is-active" data-catalog-cat="all">Все позиции</button>
+          <button type="button" class="pill-btn" data-catalog-cat="memberships">Абонементы</button>
+          <button type="button" class="pill-btn" data-catalog-cat="services">Тренировки и СПА</button>
+          <button type="button" class="pill-btn" data-catalog-cat="nutrition">Спортпит и бар</button>
+          <button type="button" class="pill-btn" data-catalog-cat="merch">Экипировка DEMO</button>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3. ФОТОГРАФИИ -->
+    <section class="section gallery-section" id="gallery">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">03 / АТМОСФЕРА И ИНТЕРЬЕР</span>
+            <h2 class="section-title">Фотографии</h2>
+            <p class="section-subtitle">
+              Реальное пространство без визуального шума: бетон, калиброванное железо, тёплое дерево в сауне и выверенный свет.
+              Нажмите на любой кадр, чтобы рассмотреть детали.
+            </p>
+          </div>
+        </div>
+
+        <div class="category-pills gallery-filters reveal" id="galleryFilters">
+          <button type="button" class="pill-btn is-active" data-gallery-cat="all">Все зоны</button>
+          <button type="button" class="pill-btn" data-gallery-cat="strength">Силовой зал</button>
+          <button type="button" class="pill-btn" data-gallery-cat="functional">Функционал и кардио</button>
+          <button type="button" class="pill-btn" data-gallery-cat="recovery">Recovery &amp; СПА</button>
+          <button type="button" class="pill-btn" data-gallery-cat="gear">Экипировка</button>
+        </div>
+
+        <div class="gallery-bento" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- 4. О НАС -->
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="about-intro reveal">
+          <div class="about-copy">
+            <span class="eyebrow">04 / О НАС</span>
+            <h2 class="section-title">Клуб, спроектированный как инженерная система</h2>
+            <p class="about-text">
+              Мы создали DEMO для тех, кому важен измеримый прогресс. Никаких очередей к стойкам, тусклого света или навязчивого сервиса:
+              каждая зона отделена акустически, воздух проходит трёхступенчатую фильтрацию с контролем CO₂, а оборудование откалибровано под профессиональные стандарты.
+            </p>
+            <div class="about-highlights">
+              <div class="highlight-item">
+                <span class="highlight-num">01</span>
+                <div>
+                  <h3>Контроль плотности потока</h3>
+                  <p>Лимит на количество клубных карт гарантирует свободную стойку даже в 19:00 буднего дня.</p>
+                </div>
+              </div>
+              <div class="highlight-item">
+                <span class="highlight-num">02</span>
+                <div>
+                  <h3>Оборудование мировых лиг</h3>
+                  <p>Eleiko, Hammer Strength, Prime Fitness, Rogue, Concept2 и беговые дорожки Skillmill.</p>
+                </div>
+              </div>
+              <div class="highlight-item">
+                <span class="highlight-num">03</span>
+                <div>
+                  <h3>Восстановление в одном контуре</h3>
+                  <p>Финская сауна 90°C, хамам, ледяная купель 6°C и кабинет спортивного массажа на том же этаже.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Zone Architecture Explorer -->
+          <div class="zone-explorer">
+            <div class="zone-tabs" id="zoneTabs" role="tablist" aria-label="Зоны клуба DEMO"></div>
+            <div class="zone-stage" id="zoneStage"></div>
+          </div>
+        </div>
+
+        <!-- Coaching Team -->
+        <div class="trainers-block reveal">
+          <div class="subhead-row">
+            <div>
+              <span class="eyebrow">КОМАНДА НАСТАВНИКОВ</span>
+              <h3 class="subsection-title">Тренеры DEMO</h3>
+            </div>
+            <p class="subsection-note">
+              Практикующие атлеты и специалисты с профильной сертификацией по силовой, функциональной и восстановительной подготовке.
+            </p>
+          </div>
+          <div class="trainers-grid" id="trainersGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. НОВОСТИ И СТАТЬИ -->
+    <section class="section news-section" id="news">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">05 / ЖУРНАЛ КЛУБА</span>
+            <h2 class="section-title">Новости и статьи</h2>
+            <p class="section-subtitle">
+              Анонсы клубных турниров, разборы техники базовых движений и научно обоснованные заметки о восстановлении.
+            </p>
+          </div>
+
+          <div class="category-pills" id="newsFilters">
+            <button type="button" class="pill-btn is-active" data-news-cat="all">Все</button>
+            <button type="button" class="pill-btn" data-news-cat="События">События</button>
+            <button type="button" class="pill-btn" data-news-cat="Тренировки">Тренировки</button>
+            <button type="button" class="pill-btn" data-news-cat="Восстановление">Восстановление</button>
+          </div>
+        </div>
+
+        <div class="news-grid" id="newsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 6. ЧАВО -->
+    <section class="section faq-section" id="faq">
+      <div class="container">
+        <div class="faq-layout">
+          <div class="faq-sidebar reveal">
+            <span class="eyebrow">06 / ЧАСТЫЕ ВОПРОСЫ</span>
+            <h2 class="section-title">ЧаВо</h2>
+            <p class="section-subtitle">
+              Собрали ответы на ключевые вопросы про гостевой визит, заморозку абонемента, парковку и правила клуба.
+            </p>
+
+            <div class="faq-search-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+              <input
+                type="search"
+                id="faqSearch"
+                placeholder="Поиск: заморозка, парковка, пропуск..."
+                aria-label="Поиск по разделу ЧаВо"
+              />
+            </div>
+
+            <div class="category-pills faq-cats" id="faqFilters">
+              <button type="button" class="pill-btn is-active" data-faq-cat="all">Все темы</button>
+              <button type="button" class="pill-btn" data-faq-cat="Абонементы">Абонементы</button>
+              <button type="button" class="pill-btn" data-faq-cat="Первый визит">Первый визит</button>
+              <button type="button" class="pill-btn" data-faq-cat="Сервис">Сервис и СПА</button>
+            </div>
+          </div>
+
+          <div class="faq-list reveal" id="faqList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. КОНТАКТЫ -->
+    <section class="section contacts-section" id="contacts">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">07 / СВЯЗЬ И ЛОКАЦИЯ</span>
+            <h2 class="section-title">Контакты</h2>
+            <p class="section-subtitle">
+              Приходите на экскурсию и пробную тренировку — покажем все зоны и подберём комфортный формат карты.
+            </p>
+          </div>
+        </div>
+
+        <div class="contacts-grid">
+          <!-- Club Details + Interactive Vector Map -->
+          <div class="contact-card reveal">
+            <div class="contact-info-grid">
+              <div class="contact-block">
+                <span class="contact-label">АДРЕС КЛУБА</span>
+                <p class="contact-value">г. Москва, ул. Складочная, 1, стр. 18</p>
+                <span class="contact-meta">Арт-кластер «Сталь» · М. Дмитровская (6 мин)</span>
+              </div>
+              <div class="contact-block">
+                <span class="contact-label">РЕЖИМ РАБОТЫ</span>
+                <p class="contact-value">Ежедневно, 06:00 — 23:59</p>
+                <span class="contact-meta">Без выходных и праздничных сокращений</span>
+              </div>
+              <div class="contact-block">
+                <span class="contact-label">ТЕЛЕФОН И ПОЧТА</span>
+                <p class="contact-value"><a href="tel:+74950184420">+7 (495) 018-44-20</a></p>
+                <span class="contact-meta"><a href="mailto:hello@demo-gym.ru">hello@demo-gym.ru</a></span>
+              </div>
+              <div class="contact-block">
+                <span class="contact-label">ПАРКОВКА И ВХОД</span>
+                <p class="contact-value">2,5 часа бесплатно для резидентов</p>
+                <span class="contact-meta">Въезд с ул. Складочная, шлагбаум №2</span>
+              </div>
+            </div>
+
+            <!-- Custom Architectural Dark-Mode SVG Map -->
+            <div class="club-map" aria-label="Схема проезда к клубу DEMO">
+              <div class="club-map-header">
+                <span class="mono-tag">СХЕМА ПРОЕЗДА · 55.8034° N, 37.5912° E</span>
+                <span class="map-legend">
+                  <span class="legend-dot lime"></span> Клуб DEMO
+                  <span class="legend-dot blue"></span> Метро
+                </span>
+              </div>
+              <svg viewBox="0 0 640 280" class="club-map-svg" role="img" aria-label="Карта расположения клуба DEMO">
+                <defs>
+                  <pattern id="mapGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+                    <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1" />
+                  </pattern>
+                </defs>
+                <rect width="640" height="280" fill="#0C0E13" />
+                <rect width="640" height="280" fill="url(#mapGrid)" />
+
+                <!-- Urban blocks -->
+                <rect x="34" y="28" width="150" height="84" rx="8" fill="#141720" stroke="rgba(255,255,255,0.06)" />
+                <rect x="220" y="22" width="210" height="72" rx="8" fill="#141720" stroke="rgba(255,255,255,0.06)" />
+                <rect x="466" y="34" width="136" height="90" rx="8" fill="#141720" stroke="rgba(255,255,255,0.06)" />
+                <rect x="52" y="162" width="170" height="88" rx="8" fill="#141720" stroke="rgba(255,255,255,0.06)" />
+                <rect x="424" y="166" width="174" height="82" rx="8" fill="#141720" stroke="rgba(255,255,255,0.06)" />
+
+                <!-- Roads -->
+                <path d="M0 132 H640" stroke="#222736" stroke-width="18" />
+                <path d="M0 132 H640" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="8 8" />
+                <path d="M202 0 V280" stroke="#1E222E" stroke-width="14" />
+                <path d="M446 0 V280" stroke="#1E222E" stroke-width="12" />
+
+                <!-- Walking Route from Metro to DEMO -->
+                <path
+                  d="M92 198 L202 198 L202 132 L322 132 L322 152"
+                  fill="none"
+                  stroke="#D4FF2A"
+                  stroke-width="2.5"
+                  stroke-dasharray="6 5"
+                />
+
+                <!-- Parking Zone -->
+                <rect x="248" y="162" width="146" height="82" rx="10" fill="#171B24" stroke="#D4FF2A" stroke-opacity="0.45" stroke-width="1.5" />
+                <text x="321" y="196" text-anchor="middle" fill="#F4F5F7" font-family="Unbounded, sans-serif" font-size="14" font-weight="700">DEMO</text>
+                <text x="321" y="216" text-anchor="middle" fill="#D4FF2A" font-family="JetBrains Mono, monospace" font-size="10">ВХОД · СТР. 18</text>
+
+                <!-- Pulsing Pin -->
+                <circle cx="322" cy="152" r="13" fill="#D4FF2A" fill-opacity="0.18" />
+                <circle cx="322" cy="152" r="6" fill="#D4FF2A" stroke="#090A0D" stroke-width="2" />
+
+                <!-- Metro Pins -->
+                <g>
+                  <circle cx="92" cy="198" r="11" fill="#3B82F6" />
+                  <text x="92" y="202" text-anchor="middle" fill="#FFF" font-family="Manrope, sans-serif" font-size="11" font-weight="800">М</text>
+                  <text x="92" y="226" text-anchor="middle" fill="#CBD5E1" font-family="Manrope, sans-serif" font-size="11" font-weight="600">Дмитровская (6 мин)</text>
+                </g>
+
+                <g>
+                  <circle cx="536" cy="82" r="11" fill="#3B82F6" />
+                  <text x="536" y="86" text-anchor="middle" fill="#FFF" font-family="Manrope, sans-serif" font-size="11" font-weight="800">М</text>
+                  <text x="536" y="108" text-anchor="middle" fill="#CBD5E1" font-family="Manrope, sans-serif" font-size="11" font-weight="600">Савёловская (9 мин)</text>
+                </g>
+
+                <!-- Street labels -->
+                <text x="320" y="122" text-anchor="middle" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">УЛ. СКЛАДОЧНАЯ</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Contact / Trial Form -->
+          <div class="contact-card contact-form-card reveal">
+            <span class="eyebrow">ОБРАТНАЯ СВЯЗЬ</span>
+            <h3 class="subsection-title">Записаться или задать вопрос</h3>
+            <p class="form-desc">
+              Оставьте контакты — администратор перезвонит в течение 15 минут, согласует время пробного визита или оформит гостевой пропуск.
+            </p>
+
+            <form id="contactForm" class="stacked-form" novalidate>
+              <label class="field">
+                <span class="field-label">Ваше имя</span>
+                <input type="text" id="contactName" name="name" placeholder="Например, Максим" required />
+              </label>
+
+              <label class="field">
+                <span class="field-label">Телефон или Telegram</span>
+                <input type="text" id="contactPhone" name="phone" placeholder="+7 (999) 123-45-67 или @username" required />
+              </label>
+
+              <label class="field">
+                <span class="field-label">Что вас интересует</span>
+                <select id="contactTopic" name="topic">
+                  <option value="Пробный визит">Пробная тренировка в зале</option>
+                  <option value="Подбор абонемента">Подбор абонемента DEMO</option>
+                  <option value="Персональный тренинг">Персональные тренировки</option>
+                  <option value="Корпоративный тариф">Корпоративный фитнес для команды</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span class="field-label">Комментарий (необязательно)</span>
+                <textarea id="contactMessage" name="message" rows="3" placeholder="Удобное время звонка или интересующий тренер"></textarea>
+              </label>
+
+              <label class="checkbox-field">
+                <input type="checkbox" id="contactConsent" checked required />
+                <span>Согласен с правилами обработки заявки клуба DEMO</span>
+              </label>
+
+              <button type="submit" class="btn btn-primary btn-block btn-lg">
+                Отправить заявку
+              </button>
+            </form>
+
+            <div class="form-success-box" id="contactSuccess" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <a href="#hero" class="brand">
+            <span class="brand-name">DEMO</span>
+            <span class="brand-sub">ATHLETIC CLUB</span>
+          </a>
+          <p class="footer-desc">
+            Пространство силы, функциональной подготовки и восстановления. Дисциплина, архитектура и чистый результат без компромиссов.
+          </p>
+        </div>
+
+        <div class="footer-links-col">
+          <h4>Разделы сайта</h4>
+          <nav class="footer-nav" aria-label="Навигация в подвале">
+            <a href="#hero">Главная</a>
+            <a href="#catalog">Товары и услуги</a>
+            <a href="#gallery">Фотографии</a>
+            <a href="#about">О нас</a>
+            <a href="#news">Новости и статьи</a>
+            <a href="#faq">ЧаВо</a>
+            <a href="#contacts">Контакты</a>
+          </nav>
+        </div>
+
+        <div class="footer-links-col">
+          <h4>Документы и сервис</h4>
+          <div class="footer-nav">
+            <button type="button" class="footer-link-btn" data-info-modal="rules">Правила посещения клуба</button>
+            <button type="button" class="footer-link-btn" data-info-modal="offer">Публичная оферта</button>
+            <button type="button" class="footer-link-btn" data-info-modal="privacy">Политика конфиденциальности</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-watermark" aria-hidden="true">DEMO ATHLETIC</div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 DEMO Athletic Club. Все права защищены.</span>
+        <span>Ежедневно 06:00 — 23:59 · г. Москва, ул. Складочная, 1, стр. 18</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-over Cart Drawer -->
+  <div class="drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-backdrop" data-close-cart></div>
+    <aside class="drawer-panel" role="dialog" aria-label="Корзина и оформление заказа">
+      <div class="drawer-head">
+        <div>
+          <span class="eyebrow">ОФОРМЛЕНИЕ</span>
+          <h3>Корзина DEMO</h3>
+        </div>
+        <button type="button" class="icon-close" data-close-cart aria-label="Закрыть корзину">&times;</button>
+      </div>
+
+      <div class="drawer-body" id="cartBody"></div>
+
+      <div class="drawer-foot" id="cartFooter"></div>
+    </aside>
+  </div>
+
+  <!-- Lightbox Modal for Gallery -->
+  <div class="modal lightbox-modal" id="lightboxModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-lightbox></div>
+    <div class="lightbox-dialog" role="dialog" aria-label="Просмотр фотографии">
+      <button type="button" class="icon-close lightbox-close" data-close-lightbox aria-label="Закрыть фото">&times;</button>
+      <button type="button" class="lightbox-nav prev" id="lightboxPrev" aria-label="Предыдущее фото">&#8592;</button>
+      <figure class="lightbox-figure">
+        <img id="lightboxImg" src="" alt="" />
+        <figcaption class="lightbox-caption">
+          <div>
+            <span class="mono-tag" id="lightboxTag"></span>
+            <h3 id="lightboxTitle"></h3>
+            <p id="lightboxDesc"></p>
+          </div>
+          <span class="lightbox-counter" id="lightboxCounter"></span>
+        </figcaption>
+      </figure>
+      <button type="button" class="lightbox-nav next" id="lightboxNext" aria-label="Следующее фото">&#8594;</button>
+    </div>
+  </div>
+
+  <!-- Reusable Modal (Booking / Article Reader / Info Docs) -->
+  <div class="modal" id="appModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow" id="modalEyebrow">DEMO</span>
+          <h3 id="modalTitle">Заголовок</h3>
+        </div>
+        <button type="button" class="icon-close" data-close-modal aria-label="Закрыть окно">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
